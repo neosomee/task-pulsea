@@ -58,6 +58,7 @@ python -m pytest -v
 | GET | `/plans` | Получить список тарифов |
 | POST | `/clients` | Зарегистрировать клиента |
 | GET | `/clients/{client_id}` | Получить клиента и его активный абонемент |
+| GET | `/clients/` | Получить клиента по телефону на ресепшене |
 | POST | `/clients/{client_id}/memberships` | Купить абонемент |
 | POST | `/clients/{client_id}/visits` | Отметить посещение |
 | GET | `/clients/{client_id}/visits` | Получить историю посещений |
