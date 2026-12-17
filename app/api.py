@@ -196,4 +196,3 @@ def get_visits(client_id: int, db: Session = Depends(get_db)):
         Visit.visited_at.desc(),
         Visit.id.desc(),
     ).all()
-
