@@ -83,6 +83,23 @@ def get_client(client_id: int, db: Session = Depends(get_db)):
     }
 
 
+@router.get("/clients", response_model=list[ClientResponse])
+def get_clients(phone: str, db: Session = Depends(get_db)):
+    phone = phone.replace(" ", "").replace("-", "").replace("(", "").replace(")", "")
+
+    client = db.query(Client).filter(Client.phone == phone).first()
+
+    if client is None:
+        return []
+
+    return [{
+        "id": client.id,
+        "name": client.name,
+        "phone": client.phone,
+        "active_membership": get_active_membership(db, client.id)
+    }]
+
+
 @router.post(
     "/clients/{client_id}/memberships",
     response_model=MembershipResponse,
